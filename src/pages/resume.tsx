@@ -228,23 +228,23 @@ export default function ResumePage({ authenticated, contact, lang }: Props) {
           @page{size:A4;margin:12mm 13mm}
           :root{--cv-bg:#fff!important;--cv-surface:#fff!important;--cv-sunken:#f4f4f2!important;--cv-line:#e2e1de!important;--cv-line-soft:#ecebe8!important;--cv-ink:#111!important;--cv-ink-2:#3d3d3a!important;--cv-ink-3:#7a7974!important;--cv-accent:#2b59ff!important;color-scheme:light}
           html{font-size:10px}
-          body,.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          body,main.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
           .cv-nav,.cv-banner,.rs-overlay{display:none!important}
-          .cv-page{font-size:10.5px;min-height:0}
-          .cv-wrap{max-width:none;padding:0}
+          main.cv-page{font-size:10.5px;min-height:0}
+          .cv-page .cv-wrap{max-width:none;padding:0}
           .rs-avatar{width:48px;height:48px;border-radius:12px}
           .rs-name{font-size:24px}.rs-name span{font-size:14px}
           .rs-title{font-size:12px;margin-top:3px}
           .rs-contact{font-size:10px;gap:2px}
           .rs-summary{margin:12px 0 10px;font-size:11px;line-height:1.6}
-          .cv-metric{padding:8px 12px}.cv-metric b{font-size:17px}.cv-metric span{font-size:9.5px}
-          .cv-h2{margin:16px 0 6px;font-size:10px}
+          .cv-page .cv-metric{padding:8px 12px}.cv-page .cv-metric b{font-size:17px}.cv-page .cv-metric span{font-size:9.5px}
+          .cv-page .cv-h2{margin:16px 0 6px;font-size:10px}
           .rs-job{padding:8px 0;break-inside:avoid}
           .rs-job h3{font-size:13px}.rs-role{font-size:11px}.rs-legal{font-size:9.5px}
           .rs-when{font-size:9.5px}.rs-when span{font-size:9.5px}
           .rs-job-sum{font-size:10.5px;margin-top:3px}
           .rs-bullets{margin:5px 0 6px;gap:2px}.rs-bullets li{font-size:10.5px;line-height:1.55}
-          .rs-job .cv-chips{margin-top:5px}.cv-chip{font-size:8.5px;padding:1px 5px}
+          .cv-page .rs-job .cv-chips{margin-top:5px}.cv-page .cv-chip{font-size:8.5px;padding:1px 5px}
           .rs-os{gap:5px}.rs-os-name{font-size:11.5px}.rs-star{font-size:9.5px}.rs-os-line{font-size:10.5px}
           .rs-note{font-size:9.5px;margin-top:5px}
           .rs-skills{gap:4px}.rs-skills div{grid-template-columns:96px 1fr}.rs-skills dt,.rs-skills dd{font-size:10.5px}

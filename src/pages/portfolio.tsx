@@ -44,6 +44,8 @@ function starLabel(p: Project, stats: RepoStats): string | null {
 export default function PortfolioPage({ lang, stats }: Props) {
   const c = PORTFOLIO[lang]
   const totalStars = Object.values(stats).reduce((a, s) => a + s.stars, 0)
+  // A partial fetch would undercount, so only trust the sum when every repo answered
+  const statsComplete = [...c.featured, ...c.more].every((p) => !p.repo || stats[p.repo])
 
   return (
     <CvLayout
@@ -56,7 +58,7 @@ export default function PortfolioPage({ lang, stats }: Props) {
         <h1>{lang === 'en' ? <>I build AI products<br />people actually use.</> : <>做真正有人用的<br />AI 产品。</>}</h1>
         <p>{c.intro}</p>
         <div className="pf-stats">
-          <span><b>{totalStars > 4000 ? fmt(totalStars) : '5k'}+</b>{lang === 'en' ? ' GitHub stars' : ' GitHub Stars'}</span>
+          <span><b>{statsComplete ? fmt(Math.floor(totalStars / 100) * 100) : '6k'}+</b>{lang === 'en' ? ' GitHub stars' : ' GitHub Stars'}</span>
           <span><b>760+</b>{lang === 'en' ? ' PRs merged at Hubitos' : ' Hubitos 已合并 PR'}</span>
           <span><b>2×</b>{lang === 'en' ? ' AdventureX 1st prize' : ' AdventureX 一等奖'}</span>
         </div>
@@ -76,10 +78,10 @@ export default function PortfolioPage({ lang, stats }: Props) {
                   <span>{p.kind}</span><span>{p.year}</span>
                 </div>
                 <h3><a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></h3>
-                <div className="pf-numbers">
+                {p.repo && <div className="pf-numbers">
                   {starLabel(p, stats) && <span className="pf-star">{starLabel(p, stats)} <i>{c.ui.stars}</i></span>}
                   {s && s.forks >= 20 && <span className="pf-fork">{fmt(s.forks)} <i>{c.ui.forks}</i></span>}
-                </div>
+                </div>}
                 <p className="pf-pitch">{p.pitch}</p>
                 <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
                 <div className="cv-chips">{p.stack.map((x) => <span className="cv-chip" key={x}>{x}</span>)}</div>
@@ -216,6 +218,33 @@ export default function PortfolioPage({ lang, stats }: Props) {
           .pf-shot{border-right:none;border-bottom:1px solid var(--cv-line-soft);min-height:0;aspect-ratio:16/10}
           .pf-work,.pf-grid,.pf-apps{grid-template-columns:1fr}
           .pf-foot span{margin-left:0}
+        }
+
+        @media print{
+          @page{size:A4;margin:12mm 13mm}
+          :root{--cv-bg:#fff!important;--cv-surface:#fff!important;--cv-sunken:#f4f4f2!important;--cv-line:#e2e1de!important;--cv-line-soft:#ecebe8!important;--cv-ink:#111!important;--cv-ink-2:#3d3d3a!important;--cv-ink-3:#7a7974!important;--cv-accent:#2b59ff!important;color-scheme:light}
+          body,main.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          .cv-nav,.cv-banner{display:none!important}
+          main.cv-page{min-height:0}
+          .cv-page .cv-wrap{max-width:none;padding:0}
+          .cv-page .cv-h2{margin:26px 0 12px;break-after:avoid}
+          .pf-head{padding:0}
+          .pf-head h1{font-size:38px;margin:10px 0 12px}
+          .pf-head p{font-size:13.5px}
+          .pf-feat{grid-template-columns:1.05fr 1fr}
+          .pf-shot{border-bottom:none;border-right:1px solid var(--cv-line-soft);min-height:0;aspect-ratio:auto}
+          .pf-shot img{object-fit:contain;object-position:center}
+          .pf-feat,.pf-card,.pf-work-card,.pf-app,.pf-papers div{break-inside:avoid}
+          .pf-feat-body{padding:16px;gap:8px}
+          .pf-feat h3{font-size:20px}
+          .pf-pitch{font-size:13px}.pf-feat li{font-size:12px}
+          .pf-work,.pf-grid{grid-template-columns:1fr 1fr}
+          .pf-work-card{padding:14px}.pf-work-card p,.pf-card p{font-size:12px}
+          .pf-thumb{aspect-ratio:16/5.8}
+          .pf-card-body{padding:12px 14px 14px}.pf-card li{font-size:11.5px}
+          .pf-apps{grid-template-columns:repeat(3,1fr)}
+          .pf-foot{margin-top:28px;padding-top:12px}
+          .pf-foot span{margin-left:auto}
         }
       `}</style>
     </CvLayout>

@@ -105,12 +105,12 @@ const RESUME_ZH: ResumeContent = {
   title: 'AI Native 全栈工程师 · 独立开发者',
   tagline: '从 0 到 1 把 AI 产品做出来、发出去、有人用。',
   summary:
-    '2004 年生，数据科学与大数据技术专业在读。远程在出海 AI 公司 Hubitos 做全栈，半年合并 760+ PR，横跨桌面端、Go 后端与运营后台，参与多次生产发版；业余做开源与独立产品，两个项目合计 5,000+ GitHub Stars。习惯用 Claude Code / Codex 等 Agent 工作流把单人产出放大，能独立负责产品、设计、工程到上线的完整链路。',
+    '2004 年生，数据科学与大数据技术专业在读。远程在出海 AI 公司 Hubitos 做全栈，半年合并 760+ PR，横跨桌面端、Go 后端与运营后台，参与多次生产发版；同时担任网红营销 AI Agent 平台 Centrol AI 的 CTO；业余做开源与独立产品，两个项目合计 5,700+ GitHub Stars。习惯用 Claude Code / Codex 等 Agent 工作流把单人产出放大，能独立负责产品、设计、工程到上线的完整链路。',
   metrics: [
-    { value: '5k+', label: 'GitHub Stars（开源项目）' },
+    { value: '6k+', label: 'GitHub Stars（开源项目）' },
     { value: '760+', label: 'Hubitos 已合并 PR' },
     { value: '2×', label: 'AdventureX 黑客松一等奖' },
-    { value: '2.8k', label: 'X / Twitter 关注者' },
+    { value: '2.9k', label: 'X / Twitter 关注者' },
   ],
   sections: { experience: '工作经历', opensource: '开源项目', education: '教育背景', awards: '竞赛与荣誉', research: '学术成果', skills: '技术栈' },
   jobs: [
@@ -133,8 +133,8 @@ const RESUME_ZH: ResumeContent = {
     {
       org: 'Centrol AI',
       href: 'https://app.centrol.ai',
-      role: '技术顾问（负责全部技术开发与大部分产品设计）',
-      date: '2026.08 — 2026.11',
+      role: 'CTO（负责全部技术开发与大部分产品设计）',
+      date: '2026.08 — 至今',
       place: '远程',
       summary: '由真实 Agency 操盘数据驱动的网红营销 AI Agent 平台：Creator 匹配、建联谈判、Brief 与创意生成、内容审核，关键节点交给真人。',
       bullets: [
@@ -153,7 +153,7 @@ const RESUME_ZH: ResumeContent = {
       place: '四川宜宾',
       summary: '一人公司式的小团队：对外承接企业定制开发，对内孵化并上架自己的独立产品。',
       bullets: [
-        '自研 AI Native 产品并上架：摇盒AI（AI 对话 + 概率计算辅助选盒）、TikMy（离线短视频库与本地推荐）、油迹Pro、阅迹Pro。',
+        '自研 AI Native 产品并上架：HandyBuild（3D 打印建模 Agent，一句话完成参数化建模、尺寸核对、切片与打印）、摇盒AI（AI 对话 + 概率计算辅助选盒）、TikMy（离线短视频库与本地推荐）、油迹Pro、阅迹Pro。',
         '2025.07 – 2026.07 承接多家企业的定制系统开发，覆盖零售、企业治理与校园场景。',
         '发起 Vibe Coding 实战训练营，以 AI 辅助编程培训校园实习生，结业后直接参与公司项目。',
       ],
@@ -170,10 +170,10 @@ const RESUME_ZH: ResumeContent = {
     },
   ],
   openSource: [
-    { name: '云微 WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud', stars: '4.0k', line: '在 NAS / 服务器上运行服务端微信与浏览器实例，多端浏览器共享同一会话；850+ forks。' },
-    { name: 'WowType', href: 'https://github.com/Gloridust/WowType', stars: '1.0k', line: 'Linux / macOS 拼音输入法：整句输入、错键纠正、神经语言模型重排、离线语音、实时互译；发布 11 天破千 Star。' },
+    { name: '云微 WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud', stars: '4.2k', line: '在 NAS / 服务器上运行服务端微信与浏览器实例，多端浏览器共享同一会话；870+ forks。' },
+    { name: 'WowType', href: 'https://github.com/Gloridust/WowType', stars: '1.6k', line: 'Linux / macOS 拼音输入法：整句输入、错键纠正、神经语言模型重排、离线语音、实时互译；发布 11 天破千 Star。' },
     { name: '干饭厨子 GanCook', href: 'https://github.com/Gloridust/GanCook', stars: '100+', line: '可一键部署到 NAS 的家庭点菜系统，单容器 + SQLite，零配置开箱即用。' },
-    { name: 'YetEase Music', href: 'https://github.com/Gloridust/YetEaseMusic', line: 'Rust 内核 × Flutter 界面的网易云音乐第三方客户端，覆盖 Linux / Windows / macOS / Android。' },
+    { name: 'YetEase Music', href: 'https://github.com/Gloridust/YetEaseMusic', stars: '60+', line: 'Rust 内核 × Flutter 界面的网易云音乐第三方客户端，覆盖 Linux / Windows / macOS / Android。' },
   ],
   contributions: '上游贡献：LocalSend（i18n 与中文翻译）、2noise/ChatTTS',
   education: { degree: '数据科学与大数据技术 · 本科', date: '2023 — 2027（预计）', note: '' },
@@ -208,12 +208,12 @@ const RESUME_EN: ResumeContent = {
   title: 'AI-native Full-stack Engineer · Indie Developer',
   tagline: 'I build AI products from zero to one, ship them, and get them used.',
   summary:
-    'Born 2004, undergraduate in Data Science & Big Data. Full-stack engineer (remote) at Hubitos, a global AI commerce startup: 760+ merged PRs in six months across desktop, Go backend and admin, with hands-on production releases. On the side I ship open-source and indie products; two of them have 5,000+ GitHub stars combined. I work with agentic tools (Claude Code, Codex) to own the whole loop from product and design to engineering and launch.',
+    'Born 2004, undergraduate in Data Science & Big Data. Full-stack engineer (remote) at Hubitos, a global AI commerce startup: 760+ merged PRs in six months across desktop, Go backend and admin, with hands-on production releases. Also CTO of Centrol AI, an AI agent platform for influencer marketing. On the side I ship open-source and indie products; two of them have 5,700+ GitHub stars combined. I work with agentic tools (Claude Code, Codex) to own the whole loop from product and design to engineering and launch.',
   metrics: [
-    { value: '5k+', label: 'GitHub stars on my projects' },
+    { value: '6k+', label: 'GitHub stars on my projects' },
     { value: '760+', label: 'PRs merged at Hubitos' },
     { value: '2×', label: 'AdventureX hackathon 1st prize' },
-    { value: '2.8k', label: 'followers on X' },
+    { value: '2.9k', label: 'followers on X' },
   ],
   sections: { experience: 'Experience', opensource: 'Open Source', education: 'Education', awards: 'Awards', research: 'Research', skills: 'Skills' },
   jobs: [
@@ -236,8 +236,8 @@ const RESUME_EN: ResumeContent = {
     {
       org: 'Centrol AI',
       href: 'https://app.centrol.ai',
-      role: 'Technical Advisor (built all of the engineering, most of the product design)',
-      date: 'Aug 2026 — Nov 2026',
+      role: 'CTO (built all of the engineering, most of the product design)',
+      date: 'Aug 2026 — Present',
       place: 'Remote',
       summary: 'An AI agent platform for influencer marketing, trained on real agency playbooks: creator matching, outreach and negotiation, briefs and creative, content review, with humans at the key steps.',
       bullets: [
@@ -256,7 +256,7 @@ const RESUME_EN: ResumeContent = {
       place: 'Yibin, China',
       summary: 'A one-person-company style studio: custom software for businesses on one side, my own indie products on the other.',
       bullets: [
-        'Shipped AI-native apps: YaoHe AI (chat plus probability math for blind-box picks), TikMy (offline short-video library with on-device recommendations), FuelTrack Pro, ReadTrace Pro.',
+        'Shipped AI-native apps: HandyBuild (a 3D-print modelling agent that goes from one sentence to a checked, sliced, printable part), YaoHe AI (chat plus probability math for blind-box picks), TikMy (offline short-video library with on-device recommendations), FuelTrack Pro, ReadTrace Pro.',
         'Jul 2025 – Jul 2026: delivered custom systems for several companies in retail, corporate governance and campus services.',
         'Started a vibe-coding bootcamp that trains student interns with AI-assisted programming; graduates join company projects directly.',
       ],
@@ -273,10 +273,10 @@ const RESUME_EN: ResumeContent = {
     },
   ],
   openSource: [
-    { name: 'WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud', stars: '4.0k', line: 'Run WeChat and browser sessions on your own NAS or server and share one session across browsers. 850+ forks.' },
-    { name: 'WowType', href: 'https://github.com/Gloridust/WowType', stars: '1.0k', line: 'A pinyin input method for Linux and macOS: whole-sentence input, typo correction, neural LM reranking, offline voice input, live translation. 1k stars in 11 days.' },
+    { name: 'WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud', stars: '4.2k', line: 'Run WeChat and browser sessions on your own NAS or server and share one session across browsers. 870+ forks.' },
+    { name: 'WowType', href: 'https://github.com/Gloridust/WowType', stars: '1.6k', line: 'A pinyin input method for Linux and macOS: whole-sentence input, typo correction, neural LM reranking, offline voice input, live translation. 1k stars in 11 days.' },
     { name: 'GanCook', href: 'https://github.com/Gloridust/GanCook', stars: '100+', line: 'A family meal-ordering app you deploy to a NAS with one command: single container, SQLite, zero config.' },
-    { name: 'YetEase Music', href: 'https://github.com/Gloridust/YetEaseMusic', line: 'A NetEase Cloud Music client with a Rust core and Flutter UI, for Linux, Windows, macOS and Android.' },
+    { name: 'YetEase Music', href: 'https://github.com/Gloridust/YetEaseMusic', stars: '60+', line: 'A NetEase Cloud Music client with a Rust core and Flutter UI, for Linux, Windows, macOS and Android.' },
   ],
   contributions: 'Upstream: LocalSend (i18n and Chinese translation), 2noise/ChatTTS',
   education: { degree: 'B.Sc. Data Science & Big Data Technology', date: '2023 — 2027 (expected)', note: '' },
@@ -346,24 +346,36 @@ const IMG = (repo: string, path: string) => `https://raw.githubusercontent.com/G
 
 const PORTFOLIO_ZH: PortfolioContent = {
   title: '作品集',
-  intro: '我最近两年做的开源项目、AI 产品与工作。大多一个人从想法做到上线，代码都在 GitHub。',
+  intro: '我最近两年做的开源项目、AI 产品与工作。大多一个人从想法做到上线，开源项目的代码都在 GitHub。',
   sections: { featured: '代表作', ai: 'AI 与工具', work: '工作中的产品', apps: '已上架的独立产品', research: '研究' },
   featured: [
     {
+      id: 'handybuild', name: 'HandyBuild', href: 'https://handybuild.ai/zh/',
+      kind: 'AI Agent · iOS App', year: '2026',
+      pitch: '做 3D 打印模型的 AI Agent：说一句话，它按尺寸建好模型、切好片，直接发到打印机。已上架 App Store（iPhone / iPad）。',
+      points: [
+        'Agent 先列计划，再写带参数的 OpenSCAD 模型，在隔离沙箱里渲染；尺寸、封闭性、热床与支撑由程序按几何计算，不对就自己改，每条消息最多 5 轮。',
+        '模型参数自动变成原生滑杆，拖一下就在云端渲染出新的一版；支持 LiDAR 测量、画布草图、AR 预览与图生 3D。',
+        '云端切片后经局域网直接发给拓竹打印机，也可导出 STL / 3MF 或发布到 MakerWorld。',
+      ],
+      stack: ['LLM Agent', 'OpenSCAD', 'iOS / iPadOS', 'LiDAR / AR'],
+      image: 'https://handybuild.ai/og-zh.png',
+    },
+    {
       id: 'woc', name: '云微 WechatOnCloud', repo: 'Gloridust/WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud',
-      kind: '开源 · 自托管', year: '2026', stat: '4.0k ★',
+      kind: '开源 · 自托管', year: '2026', stat: '4.2k ★',
       pitch: '在自己的 NAS / 服务器上运行「服务端微信」，任意设备打开浏览器就能用同一个会话。',
       points: [
         '每个实例是一个容器：Xvfb 虚拟显示 + 官方原版微信或 Chromium，KasmVNC 推流到浏览器，不修改客户端。',
         '自研面板是唯一入口，经 docker.sock 按需创建 / 销毁实例并反向代理，多用户按实例授权。',
-        '支持 amd64 / arm64 与 PWA；上线半年 4,000 Star、850+ Fork，有独立的 Telegram 用户群。',
+        '支持 amd64 / arm64 与 PWA；已获 4.2k Star、870+ Fork，有独立的 Telegram 用户群。',
       ],
       stack: ['TypeScript', 'Docker', 'KasmVNC', 'PWA'],
       image: IMG('WechatOnCloud', 'doc/img/Screenshot-1.png'),
     },
     {
       id: 'wowtype', name: 'WowType', repo: 'Gloridust/WowType', href: 'https://github.com/Gloridust/WowType',
-      kind: '开源 · AI 输入法', year: '2026', stat: '1.0k ★',
+      kind: '开源 · AI 输入法', year: '2026', stat: '1.6k ★',
       pitch: '像微信输入法一样顺手的 Linux / macOS 拼音输入法。发布 11 天破千 Star，发布推文 4.2 万浏览。',
       points: [
         'Rust 引擎：整句解码、错键 / 漏键 / 换序纠正、简拼与省略韵母，用户习惯持续学习。',
@@ -384,7 +396,7 @@ const PORTFOLIO_ZH: PortfolioContent = {
     },
     {
       id: 'yetease', name: 'YetEase Music', repo: 'Gloridust/YetEaseMusic', href: 'https://github.com/Gloridust/YetEaseMusic',
-      kind: '开源 · 跨平台客户端', year: '2026',
+      kind: '开源 · 跨平台客户端', year: '2026', stat: '60+ ★',
       pitch: 'Rust 原生内核 × Flutter 自绘界面的网易云音乐第三方客户端，播放内核常驻约 16 MB。',
       points: ['Linux / Windows / macOS / Android 车机 / 命令行', '应用内一键更新、边下边播缓存'],
       stack: ['Rust', 'Flutter', 'flutter_rust_bridge'], image: IMG('YetEaseMusic', 'doc/screenshots/now-playing.webp'),
@@ -434,7 +446,7 @@ const PORTFOLIO_ZH: PortfolioContent = {
   ],
   work: [
     { org: 'Hubitos', href: 'https://hubitos.ai', role: '全栈工程师 · 远程', date: '2026.06 — 至今', line: 'AI 电商营销与社媒增长工作台。负责 AI 电商视频（多模型、分镜 Agent、配音与口型、审片重做）、对话 Agent 工具调用、创作者任务系统，半年合并 760+ PR。' },
-    { org: 'Centrol AI', href: 'https://app.centrol.ai', role: '技术顾问', date: '2026.08 — 2026.11', line: '网红营销 AI Agent 平台，从零完成 chat-first 产品、Agent 与创作者的异步往返以及双语官网，负责全部技术开发与大部分产品设计。' },
+    { org: 'Centrol AI', href: 'https://app.centrol.ai', role: 'CTO', date: '2026.08 — 至今', line: '网红营销 AI Agent 平台，从零完成 chat-first 产品、Agent 与创作者的异步往返以及双语官网，负责全部技术开发与大部分产品设计。' },
   ],
   apps: [
     { name: '摇盒AI', icon: 'https://www.endpage.net/products/yaohe-ai.webp', platform: 'Flutter', line: 'AI 对话 + 实时概率计算，拍照分析门店盲盒。' },
@@ -448,24 +460,36 @@ const PORTFOLIO_ZH: PortfolioContent = {
 
 const PORTFOLIO_EN: PortfolioContent = {
   title: 'Portfolio',
-  intro: 'Open-source projects, AI products and work from the last two years. Most of it I took from idea to launch on my own; the code is on GitHub.',
+  intro: 'Open-source projects, AI products and work from the last two years. Most of it I took from idea to launch on my own; the open-source code is on GitHub.',
   sections: { featured: 'Featured', ai: 'AI & tools', work: 'Products at work', apps: 'Shipped indie apps', research: 'Research' },
   featured: [
     {
+      id: 'handybuild', name: 'HandyBuild', href: 'https://handybuild.ai/en/',
+      kind: 'AI agent · iOS app', year: '2026',
+      pitch: 'An AI agent for 3D-print modelling: say what you need and it models the part to size, slices it and sends it to your printer. On the App Store for iPhone and iPad.',
+      points: [
+        'The agent plans, writes a parametric OpenSCAD model and renders it in an isolated sandbox. Size, watertightness, bed fit and supports are computed from the geometry; when something is off it fixes the code, up to five rounds per message.',
+        'Model parameters become native sliders that re-render in the cloud; LiDAR measuring, canvas sketches, AR preview and image-to-3D are built in.',
+        'Slices in the cloud and prints to Bambu Lab printers over the local network, or exports STL / 3MF and publishes to MakerWorld.',
+      ],
+      stack: ['LLM agents', 'OpenSCAD', 'iOS / iPadOS', 'LiDAR / AR'],
+      image: 'https://handybuild.ai/og-en.png',
+    },
+    {
       id: 'woc', name: 'WechatOnCloud', repo: 'Gloridust/WechatOnCloud', href: 'https://github.com/Gloridust/WechatOnCloud',
-      kind: 'Open source · Self-hosted', year: '2026', stat: '4.0k ★',
+      kind: 'Open source · Self-hosted', year: '2026', stat: '4.2k ★',
       pitch: 'Run WeChat on your own NAS or server and use the same session from any browser, on any device.',
       points: [
         'Each instance is a container: a virtual display plus the official WeChat client or Chromium, streamed to the browser with KasmVNC. The client is never modified.',
         'A custom control panel is the only entry point: it creates and destroys instances through docker.sock, reverse-proxies them, and grants access per instance.',
-        'amd64 / arm64 and PWA. 4,000 stars and 850+ forks in six months, with its own Telegram community.',
+        'amd64 / arm64 and PWA. 4.2k stars and 870+ forks, with its own Telegram community.',
       ],
       stack: ['TypeScript', 'Docker', 'KasmVNC', 'PWA'],
       image: IMG('WechatOnCloud', 'doc/img/Screenshot-1.png'),
     },
     {
       id: 'wowtype', name: 'WowType', repo: 'Gloridust/WowType', href: 'https://github.com/Gloridust/WowType',
-      kind: 'Open source · AI input method', year: '2026', stat: '1.0k ★',
+      kind: 'Open source · AI input method', year: '2026', stat: '1.6k ★',
       pitch: 'A pinyin input method for Linux and macOS that feels like WeChat’s. 1,000 stars in 11 days; the launch post reached 42K views.',
       points: [
         'Rust engine: whole-sentence decoding, correction of wrong, missing and swapped keys, abbreviations, and learning from what you pick.',
@@ -486,7 +510,7 @@ const PORTFOLIO_EN: PortfolioContent = {
     },
     {
       id: 'yetease', name: 'YetEase Music', repo: 'Gloridust/YetEaseMusic', href: 'https://github.com/Gloridust/YetEaseMusic',
-      kind: 'Open source · Cross-platform client', year: '2026',
+      kind: 'Open source · Cross-platform client', year: '2026', stat: '60+ ★',
       pitch: 'A NetEase Cloud Music client with a native Rust core and a Flutter UI; the playback core idles at about 16 MB.',
       points: ['Linux, Windows, macOS, Android car units and a CLI', 'In-app updates, play-while-downloading cache'],
       stack: ['Rust', 'Flutter', 'flutter_rust_bridge'], image: IMG('YetEaseMusic', 'doc/screenshots/now-playing.webp'),
@@ -536,7 +560,7 @@ const PORTFOLIO_EN: PortfolioContent = {
   ],
   work: [
     { org: 'Hubitos', href: 'https://hubitos.ai', role: 'Full-stack Engineer · Remote', date: 'Jun 2026 — Present', line: 'AI workspace for commerce and social growth. I work on AI commerce video (multi-model, a director agent, voice-over and lip sync, automatic review and redo), the chat agent’s tools and the creator task system. 760+ PRs merged in six months.' },
-    { org: 'Centrol AI', href: 'https://app.centrol.ai', role: 'Technical Advisor', date: 'Aug — Nov 2026', line: 'AI agent platform for influencer marketing. Built the chat-first product, the async loop between agents and creators, and the bilingual site; all of the engineering and most of the product design.' },
+    { org: 'Centrol AI', href: 'https://app.centrol.ai', role: 'CTO', date: 'Aug 2026 — Present', line: 'AI agent platform for influencer marketing. Built the chat-first product, the async loop between agents and creators, and the bilingual site; all of the engineering and most of the product design.' },
   ],
   apps: [
     { name: 'YaoHe AI', icon: 'https://www.endpage.net/products/yaohe-ai.webp', platform: 'Flutter', line: 'Chat plus live probability math; snap a photo to pick a blind box.' },

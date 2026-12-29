@@ -6,9 +6,9 @@ const TWITTER_BEARER_TOKEN = process.env.TWITTER_BEARER_TOKEN
 const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 
 // ── 兜底数据（当在线抓取失败时使用，请手动保持大致准确）──
-const TWITTER_FALLBACK = 2600      // X (Twitter) 粉丝，官方 API 已收费，无 token 时用此值
+const TWITTER_FALLBACK = 2914      // X (Twitter) 粉丝，官方 API 已收费，无 token 时用此值
 const XIAOHONGSHU_FALLBACK = 313   // 小红书粉丝
-const GITHUB_STARS_FALLBACK = 3400 // GitHub 总 star 数
+const GITHUB_STARS_FALLBACK = 6200 // GitHub 总 star 数
 
 // GitHub 用户名（用于统计所有公开仓库的 star 总数，无需 key）
 const GITHUB_USERNAME = 'Gloridust'

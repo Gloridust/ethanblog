@@ -22,9 +22,11 @@ export interface Contact {
   endpageLegal: { zh: string; en: string }
 }
 
+const MASKED_PHONE = '+86 199 **** 5803'
+
 const FULL_CONTACT: Contact = {
   name: { zh: '邹怡翔', en: 'Ethan Zou' },
-  phone: '+86 184 2838 9622',
+  phone: MASKED_PHONE, // the full number comes from RESUME_PHONE, this repo is public
   email: 'ethan@endpage.net',
   emailHref: 'mailto:ethan@endpage.net',
   github: 'github.com/Gloridust',
@@ -39,7 +41,7 @@ const FULL_CONTACT: Contact = {
 
 const MASKED_CONTACT: Contact = {
   name: { zh: '邹**', en: 'Ethan Z.' },
-  phone: '+86 184 **** 9622',
+  phone: MASKED_PHONE,
   email: 'e***@endpage.net',
   emailHref: '#',
   github: 'github.com/***',
@@ -50,7 +52,7 @@ const MASKED_CONTACT: Contact = {
 }
 
 export const getResumeContact = (authenticated: boolean): Contact =>
-  authenticated ? FULL_CONTACT : MASKED_CONTACT
+  authenticated ? { ...FULL_CONTACT, phone: process.env.RESUME_PHONE || MASKED_PHONE } : MASKED_CONTACT
 
 // ---------------------------------------------------------------------------
 // Shared building blocks

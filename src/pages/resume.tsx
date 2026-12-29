@@ -95,13 +95,13 @@ export default function ResumePage({ authenticated, contact, lang }: Props) {
               <div className="rs-when">{j.date}<span>{j.place}</span></div>
             </div>
             <p className="rs-job-sum">{j.summary}</p>
-            {j.bullets.length > 0 && <ul className="rs-bullets">{j.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+            {j.bullets.length > 0 && <ul className="rs-bullets">{j.bullets.map((b) => <Bullet key={b} text={b} sep={lang === 'en' ? ': ' : '：'} />)}</ul>}
             {j.stack.length > 0 && <div className="cv-chips">{j.stack.map((s) => <span className="cv-chip" key={s}>{s}</span>)}</div>}
           </article>
         )
       })}
 
-      <h2 className="cv-h2">{c.sections.opensource}</h2>
+      <h2 className="cv-h2 rs-h2-os">{c.sections.opensource}</h2>
       <ul className="rs-os">
         {c.openSource.map((o) => (
           <li key={o.name}>
@@ -177,8 +177,11 @@ export default function ResumePage({ authenticated, contact, lang }: Props) {
         .rs-when{font:500 12.5px var(--cv-mono);color:var(--cv-ink-2);text-align:right;white-space:nowrap}
         .rs-when span{display:block;color:var(--cv-ink-3);font-size:12px}
         .rs-job-sum{margin:8px 0 0;color:var(--cv-ink-2);font-size:14px}
-        .rs-bullets{margin:10px 0 12px;padding-left:18px;display:grid;gap:6px}
+        .rs-bullets{margin:10px 0 12px;padding-left:18px;list-style:disc;display:grid;gap:6px}
         .rs-bullets li{font-size:14px;line-height:1.7;color:var(--cv-ink)}
+        .rs-bullets b{font-weight:650}
+        .cv-page .rs-link{color:var(--cv-accent)}
+        .rs-link:hover{text-decoration:underline}
         .rs-bullets li::marker{color:var(--cv-ink-3)}
         .rs-job .cv-chips{margin-top:12px}
 
@@ -227,34 +230,50 @@ export default function ResumePage({ authenticated, contact, lang }: Props) {
         @media print{
           @page{size:A4;margin:12mm 13mm}
           :root{--cv-bg:#fff!important;--cv-surface:#fff!important;--cv-sunken:#f4f4f2!important;--cv-line:#e2e1de!important;--cv-line-soft:#ecebe8!important;--cv-ink:#111!important;--cv-ink-2:#3d3d3a!important;--cv-ink-3:#7a7974!important;--cv-accent:#2b59ff!important;color-scheme:light}
-          html{font-size:10px}
-          body,.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          html{font-size:11px}
+          body,main.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
           .cv-nav,.cv-banner,.rs-overlay{display:none!important}
-          .cv-page{font-size:10.5px;min-height:0}
-          .cv-wrap{max-width:none;padding:0}
+          main.cv-page{font-size:11.5px;min-height:0}
+          .cv-page .cv-wrap{max-width:none;padding:0}
           .rs-avatar{width:48px;height:48px;border-radius:12px}
           .rs-name{font-size:24px}.rs-name span{font-size:14px}
           .rs-title{font-size:12px;margin-top:3px}
-          .rs-contact{font-size:10px;gap:2px}
-          .rs-summary{margin:12px 0 10px;font-size:11px;line-height:1.6}
-          .cv-metric{padding:8px 12px}.cv-metric b{font-size:17px}.cv-metric span{font-size:9.5px}
-          .cv-h2{margin:16px 0 6px;font-size:10px}
+          .rs-contact{font-size:11px;gap:2px}
+          .rs-summary{margin:12px 0 10px;font-size:12px;line-height:1.6}
+          .cv-page .cv-metric{padding:8px 12px}.cv-page .cv-metric b{font-size:17px}.cv-page .cv-metric span{font-size:10.5px}
+          .cv-page .cv-h2{margin:16px 0 6px;font-size:11px}
           .rs-job{padding:8px 0;break-inside:avoid}
-          .rs-job h3{font-size:13px}.rs-role{font-size:11px}.rs-legal{font-size:9.5px}
-          .rs-when{font-size:9.5px}.rs-when span{font-size:9.5px}
-          .rs-job-sum{font-size:10.5px;margin-top:3px}
-          .rs-bullets{margin:5px 0 6px;gap:2px}.rs-bullets li{font-size:10.5px;line-height:1.55}
-          .rs-job .cv-chips{margin-top:5px}.cv-chip{font-size:8.5px;padding:1px 5px}
-          .rs-os{gap:5px}.rs-os-name{font-size:11.5px}.rs-star{font-size:9.5px}.rs-os-line{font-size:10.5px}
-          .rs-note{font-size:9.5px;margin-top:5px}
-          .rs-skills{gap:4px}.rs-skills div{grid-template-columns:96px 1fr}.rs-skills dt,.rs-skills dd{font-size:10.5px}
+          .rs-job h3{font-size:13px}.rs-role{font-size:12px}.rs-legal{font-size:10.5px}
+          .rs-when{font-size:10.5px}.rs-when span{font-size:10.5px}
+          .rs-job-sum{font-size:11.5px;margin-top:3px}
+          .rs-bullets{margin:5px 0 6px;gap:2px}.rs-bullets li{font-size:11.5px;line-height:1.55}
+          .cv-page .rs-job .cv-chips{margin-top:5px}.cv-page .cv-chip{font-size:9.5px;padding:1px 5px}
+          .rs-os{gap:10px}.rs-os-name{font-size:12.5px}.rs-star{font-size:10.5px}.rs-os-line{font-size:11.5px}
+          .rs-note{font-size:10.5px;margin-top:5px}
+          .rs-skills{gap:8px}.rs-skills div{grid-template-columns:96px 1fr}.rs-skills dt,.rs-skills dd{font-size:11.5px}
           .rs-two{gap:24px;break-inside:avoid}
-          .rs-edu{font-size:10.5px}.rs-paper{margin-bottom:5px}.rs-paper b{font-size:10.5px}.rs-paper span{font-size:9.5px}
-          .rs-awards li{font-size:10.5px;padding:3px 0;grid-template-columns:30px 1fr auto}.rs-awards em{font-size:9.5px}
-          a{color:inherit!important}
+          .rs-edu{font-size:11.5px}.rs-paper{margin-bottom:5px}.rs-paper b{font-size:11.5px}.rs-paper span{font-size:10.5px}
+          .rs-awards li{font-size:11.5px;padding:3px 0;grid-template-columns:30px 1fr auto}.rs-awards em{font-size:10.5px}
+          .cv-page:lang(zh) .rs-h2-os{break-before:page;margin-top:0}
+          .cv-page:lang(en) .rs-job{break-inside:auto}
+          .rs-job-head{break-after:avoid}.rs-bullets li,.rs-os li{break-inside:avoid}
+          .rs-two{margin-top:6px}
+          a:not(.rs-link){color:inherit!important}
         }
       `}</style>
     </CvLayout>
+  )
+}
+
+function Bullet({ text, sep }: { text: string; sep: string }) {
+  const i = text.indexOf('|')
+  // split() with two groups yields: text, label, url, text, ...
+  const parts = text.slice(i + 1).split(/\[([^\]]+)\]\(([^)]+)\)/)
+  return (
+    <li>
+      {i >= 0 && <b>{text.slice(0, i)}{sep}</b>}
+      {parts.map((t, k) => k % 3 === 0 ? t : k % 3 === 1 ? <a className="rs-link" key={k} href={parts[k + 1]} target="_blank" rel="noopener noreferrer">{t}</a> : null)}
+    </li>
   )
 }
 

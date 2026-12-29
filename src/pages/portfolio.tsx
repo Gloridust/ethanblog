@@ -44,6 +44,8 @@ function starLabel(p: Project, stats: RepoStats): string | null {
 export default function PortfolioPage({ lang, stats }: Props) {
   const c = PORTFOLIO[lang]
   const totalStars = Object.values(stats).reduce((a, s) => a + s.stars, 0)
+  // Listed repos only; 6k is the account-wide floor, also used when GitHub is unreachable
+  const starsShown = Math.max(6000, Math.floor(totalStars / 100) * 100)
 
   return (
     <CvLayout
@@ -56,9 +58,9 @@ export default function PortfolioPage({ lang, stats }: Props) {
         <h1>{lang === 'en' ? <>I build AI products<br />people actually use.</> : <>做真正有人用的<br />AI 产品。</>}</h1>
         <p>{c.intro}</p>
         <div className="pf-stats">
-          <span><b>{totalStars > 4000 ? fmt(totalStars) : '5k'}+</b>{lang === 'en' ? ' GitHub stars' : ' GitHub Stars'}</span>
+          <span><b>{fmt(starsShown)}+</b>{lang === 'en' ? ' GitHub stars' : ' GitHub Stars'}</span>
           <span><b>760+</b>{lang === 'en' ? ' PRs merged at Hubitos' : ' Hubitos 已合并 PR'}</span>
-          <span><b>2×</b>{lang === 'en' ? ' AdventureX 1st prize' : ' AdventureX 一等奖'}</span>
+          <span><b>4×</b>{lang === 'en' ? ' AdventureX 1st prizes' : ' AdventureX 一等奖'}</span>
         </div>
       </header>
 
@@ -79,6 +81,7 @@ export default function PortfolioPage({ lang, stats }: Props) {
                 <div className="pf-numbers">
                   {starLabel(p, stats) && <span className="pf-star">{starLabel(p, stats)} <i>{c.ui.stars}</i></span>}
                   {s && s.forks >= 20 && <span className="pf-fork">{fmt(s.forks)} <i>{c.ui.forks}</i></span>}
+                  {(p.links ?? [{ label: 'GitHub', href: p.href }]).map((l) => <a className="pf-link" key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}
                 </div>
                 <p className="pf-pitch">{p.pitch}</p>
                 <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -122,10 +125,10 @@ export default function PortfolioPage({ lang, stats }: Props) {
       <h2 className="cv-h2">{c.sections.apps}</h2>
       <div className="pf-apps">
         {c.apps.map((a) => (
-          <div className="pf-app" key={a.name}>
+          <a className="pf-app" key={a.name} href={a.appStore} target="_blank" rel="noopener noreferrer">
             <img src={a.icon} alt="" />
-            <div><b>{a.name}</b><span className="cv-chip">{a.platform}</span><p>{a.line}</p></div>
-          </div>
+            <div><b>{a.name}</b><span className="cv-chip">{a.platform}</span><p>{a.line}</p><span className="pf-arrow">App Store ↗</span></div>
+          </a>
         ))}
       </div>
       <p className="pf-note">{c.appsNote} <a href="https://www.endpage.net" target="_blank" rel="noopener noreferrer">endpage.net ↗</a></p>
@@ -159,13 +162,16 @@ export default function PortfolioPage({ lang, stats }: Props) {
         .pf-meta span+span::before{content:'·';margin-right:10px}
         .pf-feat h3{margin:0;font-size:24px;letter-spacing:-.03em;font-weight:700}
         .pf-feat h3 a:hover{color:var(--cv-accent)}
-        .pf-numbers{display:flex;gap:14px;font:600 14px var(--cv-mono)}
+        .pf-numbers{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 14px var(--cv-mono)}
         .pf-numbers i{font-style:normal;font-weight:400;color:var(--cv-ink-3);font-size:12px}
         .pf-star{color:var(--cv-hot)}
         .pf-star.sm{font:600 12px var(--cv-mono);margin-left:8px}
+        .cv-page .pf-link{color:var(--cv-accent);font-weight:500;font-size:13px}
+        .pf-link:hover{text-decoration:underline}
+        .pf-app:hover{border-color:var(--cv-ink-3)}
         .pf-fork{color:var(--cv-ink-2)}
         .pf-pitch{margin:0;font-size:15px;line-height:1.65;color:var(--cv-ink)}
-        .pf-feat ul,.pf-card ul{margin:0;padding-left:16px;display:grid;gap:5px}
+        .pf-feat ul,.pf-card ul{margin:0;padding-left:16px;list-style:disc;display:grid;gap:5px}
         .pf-feat li{font-size:13.5px;color:var(--cv-ink-2);line-height:1.6}
         .pf-feat .cv-chips{margin-top:auto;padding-top:6px}
 
@@ -216,6 +222,34 @@ export default function PortfolioPage({ lang, stats }: Props) {
           .pf-shot{border-right:none;border-bottom:1px solid var(--cv-line-soft);min-height:0;aspect-ratio:16/10}
           .pf-work,.pf-grid,.pf-apps{grid-template-columns:1fr}
           .pf-foot span{margin-left:0}
+        }
+
+        @media print{
+          @page{size:A4;margin:12mm 13mm}
+          :root{--cv-bg:#fff!important;--cv-surface:#fff!important;--cv-sunken:#f4f4f2!important;--cv-line:#e2e1de!important;--cv-line-soft:#ecebe8!important;--cv-ink:#111!important;--cv-ink-2:#3d3d3a!important;--cv-ink-3:#7a7974!important;--cv-accent:#2b59ff!important;color-scheme:light}
+          body,main.cv-page{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          .cv-nav,.cv-banner{display:none!important}
+          main.cv-page{min-height:0}
+          .cv-page .cv-wrap{max-width:none;padding:0}
+          .cv-page .cv-h2{margin:20px 0 10px;break-after:avoid}
+          .pf-head{padding:0}
+          .pf-head h1{font-size:34px;margin:8px 0 10px}
+          .pf-stats{margin-top:14px}.pf-featured{gap:14px}
+          .pf-head p{font-size:13.5px}
+          .pf-feat{grid-template-columns:1.05fr 1fr}
+          .pf-shot{border-bottom:none;border-right:1px solid var(--cv-line-soft);min-height:0;aspect-ratio:auto}
+          .pf-shot img{object-fit:contain;object-position:center}
+          .pf-feat,.pf-card,.pf-work-card,.pf-app,.pf-papers div{break-inside:avoid}
+          .pf-feat-body{padding:14px 16px;gap:7px}
+          .pf-feat h3{font-size:20px}
+          .pf-pitch{font-size:13px}.pf-feat li{font-size:12px}
+          .pf-work,.pf-grid{grid-template-columns:1fr 1fr}
+          .pf-work-card{padding:14px}.pf-work-card p,.pf-card p{font-size:12px}
+          .pf-thumb{aspect-ratio:16/5}
+          .pf-card-body{padding:12px 14px 14px}.pf-card li{font-size:11.5px}
+          .pf-apps{grid-template-columns:repeat(3,1fr)}
+          .pf-foot{margin-top:28px;padding-top:12px}
+          .pf-foot span{margin-left:auto}
         }
       `}</style>
     </CvLayout>
